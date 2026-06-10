@@ -34,7 +34,7 @@ impl Lexer {
     }
 }
 
-enum S {
+pub enum S {
     Atom(char),
     Cons(char, Vec<S>),
 }
@@ -54,7 +54,7 @@ impl fmt::Display for S {
     }
 }
 
-fn expr(input: &str) -> S {
+pub fn expr(input: &str) -> S {
     let mut lexer = Lexer::new(input);
     expr_bp(&mut lexer, 0)
 }
